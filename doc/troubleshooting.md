@@ -98,7 +98,7 @@ Clearing the bytecode cache with `macropython -C .` should help; this will force
 
 We provide several utilities that show the steps of macro transformations, to help debugging them. See the module [`mcpyrate.debug`](../mcpyrate/debug.py).
 
- - To troubleshoot **regular macro expansion**, see `step_expansion` in `mcpyrate.debug`. It is both an `expr` and `block` macro. This is the one you'll likely need most often.
+ - To troubleshoot **regular macro expansion**, see `step_expansion` in `mcpyrate.debug`. It is both an `expr` and `block` macro. This is the one you'll likely need most often. Start with the [runnable expansion-stepping tutorial](debugging.md) for a complete example and its output.
 
  - To troubleshoot **macro expansion of a run-time AST value** (such as quasiquoted code), see the module [`mcpyrate.metatools`](../mcpyrate/metatools.py), particularly the macro `stepr`. It is an `expr` macro that takes in a run-time AST value. (In Python, values are always referred to by expressions. Hence no block mode.) This one you'll likely need second-most often.
 
