@@ -6,6 +6,7 @@
 - **The `mcpyrate` compiler**
 - [AST walkers](walkers.md)
 - [Dialects](dialects.md)
+- [Step through a macro expansion](debugging.md)
 - [Troubleshooting](troubleshooting.md)
 
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
