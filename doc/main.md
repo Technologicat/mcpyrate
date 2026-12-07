@@ -288,7 +288,7 @@ Other modules contain utilities for writing macros:
  - [`mcpyrate.utils`](../mcpyrate/utils.py) provides some macro-writing utilities that are too specific to warrant a spot in the top-level namespace; of these, at least `rename` and `flatten` (for statement suites) solve problems that come up relatively often.
  - [`mcpyrate.walkers`](../mcpyrate/walkers.py) provides AST walkers (both visitor and transformer variants) that can context-manage their state for different subtrees, while optionally collecting items across the whole walk. They are based on `ast.NodeVisitor` and `ast.NodeTransformer`, respectively, but with functionality equivalent to `macropy.core.walkers.Walker`. [Documentation](walkers.md).
  - [`mcpyrate.splicing`](../mcpyrate/splicing.py) helps splice statements (or even a complete module body) into a code template. Note in quasiquoted code you can locally splice statements with the block mode of the `a` (ast-unquote) operator.
- - [`mcpyrate.debug`](../mcpyrate/debug.py) may be useful if something in your macro is not working. **See especially the macro `step_expansion`.**
+ - [`mcpyrate.debug`](../mcpyrate/debug.py) may be useful if something in your macro is not working. **See especially the macro `step_expansion`.** The [runnable expansion-stepping tutorial](debugging.md) shows how to read its trace.
 
 
 ## Macro docstrings
