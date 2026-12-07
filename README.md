@@ -198,6 +198,7 @@ The full documentation of `mcpyrate` lives in the [`doc/`](doc/) subfolder. Some
   - [Invoking the compiler at run time](#invoking-the-compiler-at-run-time)
 - [AST walkers](doc/walkers.md)
 - [Dialects](doc/dialects.md)
+- [Step through a macro expansion](doc/debugging.md)
 - [Troubleshooting](doc/troubleshooting.md)
 
 *We aim at complete documentation.* If you find something is missing, please [file an issue](https://github.com/Technologicat/mcpyrate/issues/new). (And if you already figured out the thing that was missing from the docs, a documentation PR is also welcome!)
