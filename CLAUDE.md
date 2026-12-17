@@ -75,7 +75,7 @@ ruff check <changed .py files>   # primary linter (config in pyproject.toml)
 spiritlevel links                # the docs' links and tables of contents resolve
 ```
 
-**CI checks the docs**, with `spiritlevel links`, so a push touching only Markdown can fail CI and is worth watching.
+**The test suite checks the docs** (`mcpyrate/test/test_140_docs.py`, with `spiritlevel`), and CI runs the suite, so a push touching only Markdown can fail CI and is worth watching.
 
 ## Documentation
 

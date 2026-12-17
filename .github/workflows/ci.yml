@@ -61,14 +61,11 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install ruff
-        pip install spiritlevel
         pip install pdm
     - name: Lint with ruff
       run: ruff check . --ignore SIM103
     - name: Lint advisories (non-blocking)
       run: ruff check . --select SIM103 || true
-    - name: Check that the docs' links resolve
-      run: spiritlevel links
     - name: Create in-project virtualenv and install dependencies
       run: |
         # Point PDM at the interpreter `setup-python` already installed, instead of

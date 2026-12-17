@@ -38,5 +38,8 @@ Layer map:
     125  macropython CLI (subprocess smoke tests)
     130  splicing
 
+  The repository itself:
+    140  docs (links and tables of contents resolve)
+
   Dialect tests use their own numbering scheme (test_dialects_NN_*).
 """
