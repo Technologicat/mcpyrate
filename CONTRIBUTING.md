@@ -136,7 +136,7 @@ See also [Understanding the quasiquote system](doc/quasiquotes.md#understanding-
 
  - **Test what** the software should do, **not how** it does it. Avoid testing internal details.
    - Particularly with macros, consider whether you should test the *behavior* of the outputted code, or its *form* as an expanded AST.
-   - To facilitate tests for macro behavior, [invoking the compiler at run time](doc/compiler.md#invoking-the-compiler-at-run-time) may help. See [`mcpyrate.test.test_compiler`](../mcpyrate/test/test_compiler.py) and [`mcpyrate.test.test_quotes`](../mcpyrate/test/test_quotes.py) for examples.
+   - To facilitate tests for macro behavior, [invoking the compiler at run time](doc/compiler.md#invoking-the-compiler-at-run-time) may help. See [`mcpyrate.test.test_120b_compiler`](mcpyrate/test/test_120b_compiler.py) and [`mcpyrate.test.test_120a_quotes`](mcpyrate/test/test_120a_quotes.py) for examples.
 
  - Aim at clarity. Don't worry too much if you have to make the tests a little [DAMP](https://stackoverflow.com/questions/6453235/what-does-damp-not-dry-mean-when-talking-about-unit-tests).
    - That is, prefer *Descriptive And Meaningful Phrases* over maximal elimination of repetition, because [DRY](https://en.wikipedia.org/wiki/Don't_repeat_yourself) tends to introduce a learning cost. Some repetition is fine, if it lets you omit defining an abstraction that's only needed for those particular tests.
@@ -173,7 +173,7 @@ Test discovery is automatic. Test execution order:
 
 Each test module is imported as a Python module (with `mcpyrate` active), and its `runtests` function is called, with no arguments. Normal termination indicates that tests passed, and the runner will report so. On `AssertionError` it will report a test failure, and on any other uncaught exception, an error.
 
-**NOTE**: When examining test results, check first that `test_quotes` and `test_compiler` pass. Most test cases in the `mcpyrate` codebase rely on these features, so if they don't work properly, likely nothing else will either.
+**NOTE**: When examining test results, check first that `test_120a_quotes` and `test_120b_compiler` pass. Most test cases in the `mcpyrate` codebase rely on these features, so if they don't work properly, likely nothing else will either.
 
 Demos run after the tests, sorted top-down alphabetically, just like the tests. Demos are run automatically to ensure that the demo examples are sufficiently up to date in order not to crash on the version of `mcpyrate` being tested.
 
@@ -201,7 +201,9 @@ The important feature is to support some form of in-tree testing.
 
 As of 3.1.0, the tests are placed under a `test` subpackage of the package being tested, and the test modules use relative imports. The REPL subsystem, `mcpyrate.repl`, currently has no automated tests associated with it. If added later, those should be placed in `mcpyrate.repl.test`.
 
-Individual test modules are expected to be invoked from the project top level as `python3 -m mcpyrate.repl.macropython -m mcpyrate.test.test_somemodule`. Here the first `-m` goes to `python3`, whereas the second one goes to `macropython`. Note this explicitly invokes the in-tree `macropython`, instead of an installed copy (if any).
+Individual test modules are expected to be invoked from the project top level as `pdm run macropython -m mcpyrate.test.test_somemodule`. In the development venv, `mcpyrate` is an editable install of the source tree, so this runs the in-tree `macropython`.
+
+Without the development venv, use `python3 -m mcpyrate.repl.macropython -m mcpyrate.test.test_somemodule` instead. Here the first `-m` goes to `python3`, whereas the second one goes to `macropython`. Note this explicitly invokes the in-tree `macropython`, instead of an installed copy (if any).
 
 To run all tests, at the project top level, `pdm run python runtests.py`.
 

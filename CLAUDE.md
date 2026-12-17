@@ -48,7 +48,7 @@ Custom test runner (not pytest). Each test module exports a `runtests()` functio
 python runtests.py
 
 # Run a single test module
-python -c "import mcpyrate.activate; from mcpyrate.test.test_compiler import runtests; runtests()"
+python -c "import mcpyrate.activate; from mcpyrate.test.test_120b_compiler import runtests; runtests()"
 ```
 
 Test discovery: `runtests.py` walks subdirectories named `test/`, finds `test_*.py` files. Also runs demos from `demo/`.
@@ -95,7 +95,7 @@ Detailed documentation in `doc/`: `main.md` (comprehensive reference), `compiler
 - **`quotes.py`** (~1220 lines) — Quasiquote system. `q[]` captures AST, `u[]` unquotes values, `n[]` unquotes names, `a[]` splices ASTs, `h[]` hygienic captures. Macro hygiene implemented via UUID-tagged bindings. Note: `u[]` only accepts built-in types (numbers, strings, bytes, booleans, None) and containers (`list`, `dict`, `set`) thereof — use `h[]` for general values (object instances, functions). See `doc/quasiquotes.md` for full details.
 - **`metatools.py`** — Macros for macro authors:
   - `macro_bindings` — Snapshot current macro bindings at expansion time, return as dict at run time.
-  - `expand*` family — Expand macros programmatically. Suffixes `1srq` mean: `1` = one layer only, `s` = statically (at macro expansion time), `r` = dynamically (at run time), `q` = quote first. You'll most likely want `expandr` or `expand1r`. See `mcpyrate/test/test_quotes.py` for usage examples.
+  - `expand*` family — Expand macros programmatically. Suffixes `1srq` mean: `1` = one layer only, `s` = statically (at macro expansion time), `r` = dynamically (at run time), `q` = quote first. You'll most likely want `expandr` or `expand1r`. See `mcpyrate/test/test_115_metatools.py` and `mcpyrate/test/test_120a_quotes.py` for usage examples.
   - `stepr` — Like `debug.step_expansion`, but at run time.
   - `expand_first` — Force specific macros to expand before others.
   - `fill_location` — Fill missing source location info, recursively.

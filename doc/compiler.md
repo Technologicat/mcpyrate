@@ -279,7 +279,7 @@ The `mcpyrate` compiler, which implements [the import algorithm](#the-import-alg
 
 (This and quasiquotes also make macro-enabled Python into a poor man's staged language  [[1]](https://www.researchgate.net/publication/221024597_A_Gentle_Introduction_to_Multi-stage_Programming) [[2]](https://cs.stackexchange.com/questions/2869/what-are-staged-functions-conceptually), so this may also be useful if you wish to experiment with such ideas in Python.)
 
-You can `expand`, expand-and-`compile`, or expand-compile-and-`run` macro-enabled code snippets at run time, as desired. For details, see the docstrings of those functions, as well as the function `create_module`, in the module [`mcpyrate.compiler`](../mcpyrate/compiler.py). Usage examples, including advanced usage, can be found in [`mcpyrate.test.test_compiler`](../mcpyrate/test/test_compiler.py).
+You can `expand`, expand-and-`compile`, or expand-compile-and-`run` macro-enabled code snippets at run time, as desired. For details, see the docstrings of those functions, as well as the function `create_module`, in the module [`mcpyrate.compiler`](../mcpyrate/compiler.py). Usage examples, including advanced usage, can be found in [`mcpyrate.test.test_120b_compiler`](../mcpyrate/test/test_120b_compiler.py).
 
 
 ## Overview
@@ -302,7 +302,7 @@ While a code snippet is running, its module's `__file__` and `__name__` are avai
 
 In order to extract values into the surrounding context, you can simply assign the data to top-level variables inside the code snippet. The top level of the code snippet is the module's top level. That module object is available in the surrounding context (where you call `mcpyrate.compiler.run`), so you can access those variables as the module object's attributes.
 
-Examples can be found in [`mcpyrate.test.test_compiler`](../mcpyrate/test/test_compiler.py).
+Examples can be found in [`mcpyrate.test.test_120b_compiler`](../mcpyrate/test/test_120b_compiler.py).
 
 
 ## Modules and the compiler
@@ -533,4 +533,4 @@ for _ in range(10000):
     run(quoted, tempmodule)
 ```
 
-More examples, including advanced ones (e.g. a dynamically created module with multi-phase compilation), can be found in [`mcpyrate/test/test_compiler.py`](../mcpyrate/test/test_compiler.py).
+More examples, including advanced ones (e.g. a dynamically created module with multi-phase compilation), can be found in [`mcpyrate/test/test_120b_compiler.py`](../mcpyrate/test/test_120b_compiler.py).

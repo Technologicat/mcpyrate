@@ -98,7 +98,9 @@ The tests contain even more usage examples, including advanced ones. See the [`m
 
 Tests must be run using the `mcpyrate` in the source tree (instead of any installed one), because they expect to live in the module `mcpyrate.test`, but the `test` subfolder is not part of the installation. Thus, if the `mcpyrate` top-level module name resolves to an installed copy, there won't be a module named `mcpyrate.test`.
 
-To run with the `mcpyrate` in the source tree, replace `macropython` with `python3 -m mcpyrate.repl.macropython`. For example, to run a demo, `python3 -m mcpyrate.repl.macropython demo/anaphoric_if.py`, or to run a test, `python3 -m mcpyrate.repl.macropython -m mcpyrate.test.test_compiler`. Here the first `-m` goes to `python3`, whereas the second one goes to `macropython`.
+In the [development setup](#install-the-isolated-venv), the venv's `mcpyrate` is an editable install of the source tree, so `pdm run macropython` already uses it. For example, to run a demo, `pdm run macropython demo/anaphoric_if.py`, or to run a test, `pdm run macropython -m mcpyrate.test.test_120b_compiler`.
+
+Without the development setup, run from the project top level, and replace `macropython` with `python3 -m mcpyrate.repl.macropython`, for example `python3 -m mcpyrate.repl.macropython -m mcpyrate.test.test_120b_compiler`. Here the first `-m` goes to `python3`, whereas the second one goes to `macropython`.
 
 If you just want to run all tests, `pdm run python runtests.py`.
 
@@ -118,7 +120,7 @@ If you just want to run all tests, `pdm run python runtests.py`.
   - Expand, compile and run macro-enabled code snippets on the fly.
   - Accepts source code and AST inputs. (Use quasiquotes to conveniently create ASTs.)
   - Dynamically created code snippets support all the same features as importing code from a source file on disk.
-  - See [full documentation of the compiler](doc/compiler.md). Examples can be found in [mcpyrate/test/test_compiler.py](mcpyrate/test/test_compiler.py).
+  - See [full documentation of the compiler](doc/compiler.md). Examples can be found in [mcpyrate/test/test_120b_compiler.py](mcpyrate/test/test_120b_compiler.py).
 
 - **Testing and debugging**.
   - Statement coverage is correctly reported by tools such as [`Coverage.py`](https://github.com/nedbat/coveragepy/).
