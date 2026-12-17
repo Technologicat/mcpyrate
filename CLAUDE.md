@@ -72,7 +72,10 @@ python -c "import mcpyrate.activate; from mcpyrate.test.test_120a_quotes import 
 
 ```bash
 ruff check <changed .py files>   # primary linter (config in pyproject.toml)
+spiritlevel links                # the docs' links and tables of contents resolve
 ```
+
+**CI checks the docs**, with `spiritlevel links`, so a push touching only Markdown can fail CI and is worth watching.
 
 ## Documentation
 
