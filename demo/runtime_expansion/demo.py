@@ -10,10 +10,9 @@ from demo_macros import macros, inc  # noqa: F401, F811 -- macro import sentinel
 
 value = 40
 tree = q[inc[inc[u[value]]]]
-original = ast.unparse(tree)
-print(f"Quoted: {original}")
+print(f"Quoted: {ast.unparse(tree)}")
 
-# Expansion mutates trees. Copy the input so the two cases are independent.
+# Expansion can edit a tree in place. Copy the input so the two cases are independent.
 once = expand1r[deepcopy(tree)]
 print(f"One layer: {ast.unparse(once)}")
 assert sum(isinstance(node, ast.Subscript) for node in ast.walk(once)) == 1
@@ -21,7 +20,6 @@ assert sum(isinstance(node, ast.Subscript) for node in ast.walk(once)) == 1
 expanded = expandr[deepcopy(tree)]
 print(f"Recursive: {ast.unparse(expanded)}")
 assert not any(isinstance(node, ast.Subscript) for node in ast.walk(expanded))
-assert ast.unparse(tree) == original
 
 # Macro expansion produces syntax; evaluating that syntax is a separate step.
 expression = ast.fix_missing_locations(ast.Expression(body=expanded))

@@ -926,13 +926,10 @@ Thus, `expandr[tree]` (as well as `expand1r[tree]`) will do the expected thing -
 
 When working with quasiquoted code, run-time expansion also has the benefit that any unquoted values will have been spliced in. Unquotes operate partly at run time of the use site of `q`. They must; the only context that has the user-provided names (where the unquoted data comes from) in scope is each particular use site of `q`, at its run time. The quasiquoted tree is only fully ready at run time of the use site of `q`.
 
-For a complete, runnable example, see
-[`demo/runtime_expansion/demo.py`](../demo/runtime_expansion/demo.py) and its
-[macro definitions](../demo/runtime_expansion/demo_macros.py). From a source
-checkout, after `pdm install`, run:
+For a complete, runnable example, see [`demo/runtime_expansion/demo.py`](../demo/runtime_expansion/demo.py) and its [macro definitions](../demo/runtime_expansion/demo_macros.py). From a source checkout, after `pdm install`, run:
 
 ```bash
-pdm run python -m mcpyrate.repl.macropython demo/runtime_expansion/demo.py
+pdm run macropython demo/runtime_expansion/demo.py
 ```
 
 The output is:
@@ -944,18 +941,9 @@ Recursive: 40 + 1 + 1
 Result: 42
 ```
 
-The example's `inc` macro adds one to an expression. At run time, `value = 40`
-is spliced into `q[inc[inc[u[value]]]]`, producing an AST value with two nested
-macro invocations. `expand1r` expands only the outer `inc`; `expandr` expands
-both. Neither evaluates the arithmetic: the last step compiles and evaluates
-the expanded expression separately. The example uses only its own trusted code.
+The example's `inc` macro adds one to an expression. At run time, `value = 40` is spliced into `q[inc[inc[u[value]]]]`, producing an AST value with two nested macro invocations. `expand1r` expands only the outer `inc`; `expandr` expands both. Neither evaluates the arithmetic: the last step compiles and evaluates the expanded expression separately.
 
-The two expansion cases use `deepcopy(tree)`, because expansion mutates ASTs.
-Assertions check that one layer leaves a macro invocation, recursive expansion
-removes both, the original tree stays unchanged, and the generated expression
-evaluates to `42`. The repository's test runner executes the demo both with
-and without cached bytecode. Unlike `step_expansion`, these expansions happen
-at the demo's run time, so their output is printed in both runs.
+The two expansion cases use `deepcopy(tree)`, because expansion can edit a tree in place. Assertions check that one layer leaves a macro invocation, recursive expansion removes both, and the generated expression evaluates to `42`.
 
 
 # Understanding the quasiquote system
