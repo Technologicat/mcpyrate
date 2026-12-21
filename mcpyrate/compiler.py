@@ -17,6 +17,7 @@ __all__ = ["expand", "compile",
 
 import ast
 import builtins
+from collections.abc import Iterator
 from contextlib import contextmanager
 import importlib.util
 import sys
@@ -33,8 +34,12 @@ from .utils import gensym, getdocstring
 # which is the only place we care.
 _COMPILE_ACCEPTS_MODULE = sys.version_info >= (3, 15)
 
+# Input accepted by the public compiler API; `run` also accepts bytecode.
+_Source = str | bytes | ast.Module | list[ast.stmt]
 
-def expand(source, filename, optimize=-1, self_module=None):
+
+def expand(source: _Source, filename: str, optimize: int = -1,
+           self_module: str | None = None) -> ast.Module:
     """Expand macros and dialects, accounting for multi-phase compilation if needed.
 
     This is the top-level entry point that orchestrates all the transformations
@@ -187,7 +192,8 @@ def expand(source, filename, optimize=-1, self_module=None):
 
 # TODO: Pass through also `flags` and `dont_inherit`? (Need to thread them to the multi-phase compiler, too.
 # TODO:                This starts to look like a job for `unpythonic.dyn`; should we move it to `mcpyrate`?)
-def compile(source, filename, optimize=-1, self_module=None):
+def compile(source: _Source, filename: str, optimize: int = -1,
+            self_module: str | None = None) -> CodeType:
     """[mcpyrate] Compile macro-enabled code.
 
     Like the built-in `compile` function, but for macro-enabled code. Supports
@@ -335,7 +341,8 @@ def singlephase_expand(tree, *, filename, self_module, dexpander):
 # --------------------------------------------------------------------------------
 # Convenience functions for compiling and running macro-enabled code snippets at run time.
 
-def run(source, module=None, optimize=-1):
+def run(source: _Source | CodeType, module: ModuleType | str | None = None,
+        optimize: int = -1) -> ModuleType:
     """Compile and run macro-enabled code at run time.
 
     This behaves, for macro-enabled code, somewhat like the built-in `exec` for
@@ -459,7 +466,8 @@ def run(source, module=None, optimize=-1):
     return module
 
 
-def create_module(dotted_name=None, filename=None, *, update_parent=True):
+def create_module(dotted_name: str | None = None, filename: str | None = None,
+                  *, update_parent: bool = True) -> ModuleType:
     """Create a new blank module at run time, insert it into `sys.modules`, and return it.
 
     This is a utility function that closely emulates what Python's standard
@@ -569,7 +577,8 @@ def create_module(dotted_name=None, filename=None, *, update_parent=True):
 
 
 @contextmanager
-def temporary_module(dotted_name=None, filename=None, *, update_parent=True):
+def temporary_module(dotted_name: str | None = None, filename: str | None = None,
+                     *, update_parent: bool = True) -> Iterator[ModuleType]:
     """Context manager. Create and destroy a temporary module.
 
     Usage::
