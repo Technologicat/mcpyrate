@@ -191,6 +191,32 @@ Unless otherwise stated, each method is present in both `ASTVisitor` and `ASTTra
    Nested subtrees can be `withstate`'d. The temporarily stashed previous
    states are kept on a stack.
 
+   `withstate` gives the first assignment a temporary label and restores the default label before the visitor reaches the second assignment.
+
+   ```python
+   import ast
+
+   from mcpyrate.walkers import ASTVisitor
+
+
+   class LabelAssignments(ASTVisitor):
+       def examine(self, tree):
+           if isinstance(tree, ast.Assign):
+               print(f"{ast.unparse(tree)}: {self.state.label}")
+           self.generic_visit(tree)
+
+
+   tree = ast.parse("x = 1\ny = 2")
+   visitor = LabelAssignments(label="default")
+   visitor.withstate(tree.body[0], label="first")
+   visitor.visit(tree)
+   ```
+
+   ```text
+   x = 1: first
+   y = 2: default
+   ```
+
  - `generic_withstate(tree, k0=v0, ...)`: use an updated state while in the
    **children** of `tree` only.
    
