@@ -99,6 +99,35 @@ form to `step_expansion["dump"][twice[twice[21]]]`, or use
 shows Python-like debug notation, including otherwise invisible nodes;
 it is not a promise of runnable Python source.
 
+## Check which name invokes a macro
+
+If a call such as `twice[21]` survives expansion unchanged, check the
+name at the use site. For example, import the demo macro under an alias
+and put `show_bindings` on a line of its own. From the repository root,
+run this in a shell that supports multiline single quotes.
+
+```bash
+python -m mcpyrate.repl.macropython -c 'from mcpyrate.debug import macros, show_bindings
+from demo.step_expansion.demo_macros import macros, twice as double
+show_bindings
+print(double[21])'
+```
+
+At expansion time, `show_bindings` prints the local macro bindings to
+standard error. The two entries are shown here without terminal colors.
+
+```text
+    double: demo.step_expansion.demo_macros.twice
+    show_bindings: mcpyrate.debug.show_bindings
+```
+
+Read each line from left to right. The name you can use is `double`,
+and the function that expands it is `twice` in the demo module.
+At run time the program prints `42` to standard output. Try changing
+only `double[21]` to `twice[21]`. The binding report stays the same,
+but Python now raises `NameError` because this example never bound
+the name `twice`.
+
 ## Run the trace again
 
 An imported module may load previously expanded bytecode on a later run.
