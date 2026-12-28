@@ -493,6 +493,33 @@ affected by the `a`.
 
 The expression mode is equivalent to `macropy`'s `ast_literal`.
 
+Use [`splice_expression`](../mcpyrate/splicing.py) to fill an AST template
+outside a quasiquote. The default marker is the bare name `__paste_here__`.
+In this example, the tuple changes in place. The first marker receives
+the original expression and each later marker receives a deep copy, so you
+can edit one inserted subtree independently of the others.
+
+```python
+import ast
+
+from mcpyrate.splicing import splice_expression
+
+template = ast.parse("(__paste_here__, __paste_here__)", mode="eval").body
+expr = ast.parse("1 + 2", mode="eval").body
+result = splice_expression(expr, template)
+
+print(result is template)
+print(ast.unparse(template))
+template.elts[0].left.value = 9
+print(ast.unparse(template))
+```
+
+```text
+True
+(1 + 2, 1 + 2)
+(9 + 2, 1 + 2)
+```
+
 
 ## `s`: ast-list-unquote
 
