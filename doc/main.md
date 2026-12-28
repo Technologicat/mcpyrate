@@ -326,6 +326,32 @@ The term *syntax* to denote a macro was inspired by [The Racket Reference](https
 
 Any missing `ctx` attributes are fixed automatically in a postprocessing step, so you don't need to care about those when writing your AST.
 
+If you edit a raw AST outside the macro expander, you can call `fix_ctx` directly. Here the assignment target and the name on the right-hand side start out as the same node. They need different contexts, so `copy_seen_nodes=True` lets `fix_ctx` give the two positions separate nodes.
+
+```python
+import ast
+from types import CodeType
+
+from mcpyrate.astfixers import fix_ctx
+
+tree = ast.parse("value = 1\nvalue = value + 1")
+assignment = tree.body[1]
+assignment.targets[0] = assignment.value.left
+
+fix_ctx(tree, copy_seen_nodes=True)
+assignment = tree.body[1]
+target = assignment.targets[0]
+rhs = assignment.value.left
+print(type(target.ctx).__name__, type(rhs.ctx).__name__, target is not rhs)
+
+code = compile(tree, "<example>", "exec")
+assert isinstance(code, CodeType)
+```
+
+```text
+Store Load True
+```
+
 For **source location information**, the recommendation is:
 
  - If you generate new AST nodes that do not correspond to any line in the original unexpanded source code, **do not fill in their source location information**.
