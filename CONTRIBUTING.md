@@ -193,13 +193,13 @@ During demos, any uncaught exception is reported as a failure.
 
 ### Layout
 
-As of 3.1.0, tests are contained inside the `mcpyrate` package, in `mcpyrate.test`, but they are not installed by `setup.py`. This goes against the commonly accepted wisdom on Python project directory layout: [Pytest's recommendations](https://docs.pytest.org/en/stable/goodpractices.html), and [IonelMC's famous blog post](https://blog.ionelmc.ro/2014/05/25/python-packaging/#the-structure).
+As of 3.1.0, tests are contained inside the `mcpyrate` package, in `mcpyrate.test`, but they are excluded from distribution packages by the PDM build configuration (see [`pyproject.toml`](pyproject.toml)). This goes against the commonly accepted wisdom on Python project directory layout: [Pytest's recommendations](https://docs.pytest.org/en/stable/goodpractices.html), and [IonelMC's famous blog post](https://blog.ionelmc.ro/2014/05/25/python-packaging/#the-structure).
 
 Tests are not installed simply because a typical use site does not need them; by the time `mcpyrate` is installed, it has already been tested. As for the tests living in a subpackage, for me this hasn't mattered that much in practice. The original motivation was to be able to change the project name easily during early development (using only relative imports), but that's moot by now.
 
 The important feature is to support some form of in-tree testing.
 
-As of 3.1.0, the tests are placed under a `test` subpackage of the package being tested, and the test modules use relative imports. The REPL subsystem, `mcpyrate.repl`, currently has no automated tests associated with it. If added later, those should be placed in `mcpyrate.repl.test`.
+As of 3.1.0, the tests are placed under a `test` subpackage of the package being tested, and the test modules use relative imports. The `macropython` command-line interface has subprocess smoke tests in [`mcpyrate.test.test_125_macropython`](mcpyrate/test/test_125_macropython.py), and the standard `MacroConsole` has in-process tests using scripted input in [`mcpyrate.test.test_126_repl`](mcpyrate/test/test_126_repl.py). The in-process console tests do not exercise readline's line editing, history, or completion in a real terminal.
 
 Individual test modules are expected to be invoked from the project top level as `pdm run macropython -m mcpyrate.test.test_somemodule`. In the development venv, `mcpyrate` is an editable install of the source tree, so this runs the in-tree `macropython`.
 
