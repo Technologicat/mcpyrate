@@ -149,6 +149,36 @@ Injecting code that invokes macros, and injecting macro-imports, **is** allowed.
 
 To easily splice `tree.body` (the module body) into your dialect code template AST, see the utility [`mcpyrate.splicing.splice_dialect`](../mcpyrate/splicing.py). It lets you specify where to paste the code in your template, while automatically lifting macro-imports, dialect-imports, the magic `__all__`, and the module docstring (from the input module body) into the appropriate places in the transformed module body.
 
+In this example, the template wraps the ordinary assignment in an `if`
+block. `splice_dialect` keeps the docstring, future import, and `__all__`
+at module level. The future import must stay near the start of the module,
+after its docstring.
+
+```python
+import ast
+
+from mcpyrate.splicing import splice_dialect
+
+module = ast.parse(
+    '"""Example module."""\n'
+    "from __future__ import annotations\n"
+    "__all__ = ['answer']\n"
+    "answer = 42\n"
+)
+template = ast.parse("if True:\n    __paste_here__")
+module.body = splice_dialect(module.body, template.body)
+compile(module, "<spliced dialect>", "exec")
+print(ast.unparse(module))
+```
+
+```text
+"""Example module."""
+from __future__ import annotations
+__all__ = ['answer']
+if True:
+    answer = 42
+```
+
 As an example, see the `dialects` module in [`unpythonic`](https://github.com/Technologicat/unpythonic) for example dialects. To give a flavor, *Lispython* is essentially Python with automatic TCO, and implicit `return` in tail position:
 
 ```python
