@@ -533,4 +533,23 @@ for _ in range(10000):
     run(quoted, tempmodule)
 ```
 
+When a run-time module only needs to be registered for one block, use `temporary_module` with a fresh name. The context manager registers the module under that name in `sys.modules` and removes the entry when the block exits.
+
+```python
+import sys
+
+from mcpyrate.compiler import temporary_module
+from mcpyrate.utils import gensym
+
+name = gensym("scratch_module")
+with temporary_module(name) as module:
+    print(sys.modules[name] is module)
+print(name in sys.modules)
+```
+
+```text
+True
+False
+```
+
 More examples, including advanced ones (e.g. a dynamically created module with multi-phase compilation), can be found in [`mcpyrate/test/test_120b_compiler.py`](../mcpyrate/test/test_120b_compiler.py).
