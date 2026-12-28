@@ -129,8 +129,15 @@ The bootstrapper has three roles:
 Command mode (`macropython -c 'code'`) compiles and runs the given code snippet through `mcpyrate`, so macros work. This is the macro-enabled equivalent of `python -c`:
 
 ```bash
-macropython -c 'import mcpyrate; print(mcpyrate.__version__)'
+macropython -c 'from mcpyrate.quotes import macros, q; print(type(q[6 * 7]).__name__)'
 ```
+
+```text
+BinOp
+```
+
+The quote `q[6 * 7]` creates an AST node for the multiplication without
+evaluating it. To check the installed version, run `macropython --version`.
 
 
 ## Starting a macro-enabled REPL from the shell
