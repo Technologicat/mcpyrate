@@ -160,16 +160,29 @@ if the module enables the multi-phase compiler.
 
 ## Displaying the source code for each phase
 
-To display the unparsed source code for the AST of each phase before macro
-expansion, you can enable the multi-phase compiler's debug mode, with this
-additional macro-import (somewhere in the top level of the module body):
+Add the `step_phases` macro-import at module level to display each phase's
+AST as source code before macro expansion. Save this example as `show_phases.py`
+and run it with `macropython show_phases.py`.
 
 ```python
+from mcpyrate.multiphase import macros, phase
 from mcpyrate.debug import macros, step_phases
+
+with phase[1]:
+    message = "Hello from phase 0"
+
+print(message)
 ```
 
-This allows to easily see whether the definition of each phase looks the way
-you intended.
+The script prints this line to standard output.
+
+```text
+Hello from phase 0
+```
+
+On standard error, the `AST for PHASE 1` header introduces the listing with
+the assignment. `AST for PHASE 0` includes the assignment lifted from phase 1
+and the top-level `print` call.
 
 Similarly to `with phase`, `step_phases` is not really a macro at all; the
 presence of that macro-import acts as a flag for the multi-phase compiler.
